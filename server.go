@@ -1,11 +1,16 @@
 package main
 
-import "net/http"
+import (
+	"log"
+	"net/http"
+)
 
 func main() {
-	http.HandleFunc("/files", func(w http.ResponseWriter, h *http.Request) {
-		http.ServeFile(w, h, "./filesToServe/")
+	// INFO: to serve the file, the url seesm to have to end with the file extension
+	http.HandleFunc("/files/", func(w http.ResponseWriter, r *http.Request) {
+		asset := r.URL.Path[7:]
+		http.ServeFile(w, r, "./filesToServe/"+asset)
 	})
 
-	http.ListenAndServe(":5000", nil)
+	log.Fatal(http.ListenAndServe(":5000", nil))
 }
